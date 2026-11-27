@@ -1,488 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Mohamed Refaat El-Deeb | AI Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Refaat – AI &amp; Machine Learning Engineer</title>
+<meta name="description" content="Portfolio of Mohamed Refaat, AI &amp; Machine Learning Engineer specializing in Computer Vision, Deep Learning (PyTorch, TensorFlow, YOLO, MediaPipe, OpenCV) and LLM evaluation. Based in the UAE.">
+<meta name="author" content="Mohamed Refaat El-Deeb">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Refaat – AI &amp; Machine Learning Engineer">
+<meta property="og:description" content="Computer Vision, Deep Learning and LLM evaluation. Featured projects: FormaFix, Chest X-ray AI, Telco Churn Intelligence.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mohamed Refaat – AI &amp; Machine Learning Engineer">
+<meta name="twitter:description" content="Computer Vision, Deep Learning and LLM evaluation engineer based in the UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Refaat El-Deeb","jobTitle":"AI & Machine Learning Engineer","email":"mailto:mohamed.refaat.ai@gmail.com","sameAs":["https://github.com/MohamedRefaatAI","https://www.linkedin.com/in/mohamed-refaat-1a63a519a/"]}</script>
 <style>
-  :root {
-    --bg: #08090a;
-    --surface: #111214;
-    --surface2: #181a1d;
-    --border: #242628;
-    --accent: #00e5a0;
-    --accent2: #0af;
-    --text: #e8eaec;
-    --muted: #7a8190;
-    --tag-bg: rgba(0,229,160,0.08);
-    --tag-border: rgba(0,229,160,0.25);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Lora', Georgia, serif;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
-
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.2rem 3rem;
-    border-bottom: 1px solid var(--border);
-    background: rgba(8,9,10,0.85);
-    backdrop-filter: blur(12px);
-  }
-  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1rem; color:var(--accent); letter-spacing:0.05em; text-decoration:none; }
-  .nav-links { display:flex; gap:2rem; list-style:none; }
-  .nav-links a { font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--muted); text-decoration:none; letter-spacing:0.08em; transition:color 0.2s; }
-  .nav-links a:hover { color:var(--accent); }
-
-  #hero {
-    min-height:100vh;
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    align-items:center;
-    padding:0 6rem;
-    gap:4rem;
-    position:relative;
-    overflow:hidden;
-  }
-  .hero-glow { position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%); top:-100px; right:-100px; pointer-events:none; }
-  .hero-glow2 { position:absolute; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle, rgba(0,170,255,0.05) 0%, transparent 70%); bottom:50px; left:-80px; pointer-events:none; }
-  .hero-label { font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; margin-bottom:1.2rem; display:flex; align-items:center; gap:0.75rem; }
-  .hero-label::before { content:''; display:block; width:32px; height:1px; background:var(--accent); }
-  .hero-name { font-size:clamp(2.8rem,5vw,4.5rem); font-weight:800; line-height:1.05; letter-spacing:-0.02em; margin-bottom:0.5rem; }
-  .hero-name span { color:var(--accent); }
-  .hero-role { font-family:'DM Mono',monospace; font-size:0.95rem; color:var(--muted); margin-bottom:1.8rem; letter-spacing:0.04em; }
-  .hero-desc { font-size:1.05rem; color:#b0b8c4; max-width:480px; margin-bottom:2.5rem; line-height:1.8; }
-  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
-  .btn-primary { background:var(--accent); color:#08090a; padding:0.85rem 2rem; font-family:'DM Mono',monospace; font-size:0.82rem; font-weight:500; letter-spacing:0.08em; text-decoration:none; border-radius:4px; transition:opacity 0.2s,transform 0.2s; }
-  .btn-primary:hover { opacity:0.85; transform:translateY(-2px); }
-  .btn-outline { border:1px solid var(--border); color:var(--text); padding:0.85rem 2rem; font-family:'DM Mono',monospace; font-size:0.82rem; letter-spacing:0.08em; text-decoration:none; border-radius:4px; transition:border-color 0.2s,transform 0.2s; }
-  .btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
-
-  .hero-right { display:flex; flex-direction:column; align-items:flex-end; gap:1.5rem; }
-  .hero-photo-wrap { width:280px; height:340px; border-radius:12px; overflow:hidden; border:1px solid var(--border); position:relative; background:var(--surface2); }
-  .hero-photo-wrap img { width:100%; height:100%; object-fit:cover; object-position:top; }
-  .hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; width:280px; }
-  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1rem; text-align:center; }
-  .stat-num { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; color:var(--accent); line-height:1; }
-  .stat-label { font-family:'DM Mono',monospace; font-size:0.63rem; color:var(--muted); letter-spacing:0.1em; margin-top:0.3rem; }
-
-  section { position:relative; }
-  .section-inner { max-width:1100px; margin:0 auto; padding:5rem 2rem; }
-  .section-tag { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.25em; color:var(--accent); text-transform:uppercase; margin-bottom:0.5rem; }
-  .section-title { font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.5rem; }
-  .section-line { width:48px; height:2px; background:var(--accent); margin-bottom:3rem; margin-top:0.75rem; }
-
-  #about { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
-  .about-text p { font-size:1rem; color:#b0b8c4; margin-bottom:1.2rem; line-height:1.85; }
-  .about-text p strong { color:var(--text); }
-  .info-row { display:flex; align-items:flex-start; gap:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border); margin-bottom:1rem; }
-  .info-row:last-child { border-bottom:none; margin-bottom:0; }
-  .info-key { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; min-width:80px; padding-top:0.15rem; flex-shrink:0; }
-  .info-val { font-size:0.9rem; color:var(--text); }
-  .info-val a { color:var(--accent); text-decoration:none; }
-  .info-val a:hover { text-decoration:underline; }
-
-  #skills { background:var(--bg); }
-  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
-  .skill-group { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.5rem; transition:border-color 0.2s; }
-  .skill-group:hover { border-color:rgba(0,229,160,0.4); }
-  .skill-group-title { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; margin-bottom:1.2rem; }
-  .skill-group-title::before { content:'// '; opacity:0.5; }
-  .skill-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
-  .tag { background:var(--tag-bg); border:1px solid var(--tag-border); color:var(--accent); font-family:'DM Mono',monospace; font-size:0.72rem; padding:0.3rem 0.7rem; border-radius:3px; letter-spacing:0.04em; }
-  .tag.blue { background:rgba(0,170,255,0.08); border-color:rgba(0,170,255,0.25); color:var(--accent2); }
-  .tag.grey { background:rgba(120,130,145,0.1); border-color:rgba(120,130,145,0.25); color:var(--muted); }
-
-  #projects { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
-  .project-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:1.75rem; display:flex; flex-direction:column; gap:1rem; transition:border-color 0.2s,transform 0.2s; position:relative; overflow:hidden; }
-  .project-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); opacity:0; transition:opacity 0.2s; }
-  .project-card:hover { border-color:rgba(0,229,160,0.35); transform:translateY(-3px); }
-  .project-card:hover::before { opacity:1; }
-  .project-header { display:flex; justify-content:space-between; align-items:flex-start; }
-  .project-icon { width:42px; height:42px; background:var(--tag-bg); border:1px solid var(--tag-border); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
-  .project-date { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.1em; }
-  .project-name { font-size:1.05rem; font-weight:700; letter-spacing:-0.01em; color:var(--text); }
-  .project-highlight { color:var(--accent); }
-  .project-desc { font-size:0.88rem; color:#8a9199; line-height:1.75; flex:1; }
-  .project-stack { display:flex; flex-wrap:wrap; gap:0.4rem; }
-  .project-link { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem; margin-top:auto; letter-spacing:0.08em; }
-  .project-link:hover { text-decoration:underline; }
-  .project-link::after { content:'→'; }
-
-  #experience { background:var(--bg); }
-  .timeline { position:relative; padding-left:1.5rem; }
-  .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:1px; background:var(--border); }
-  .timeline-item { position:relative; margin-bottom:3rem; padding-left:2rem; }
-  .timeline-dot { position:absolute; left:-1.5rem; top:0.4rem; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(0,229,160,0.5); transform:translateX(-3.5px); }
-  .timeline-meta { display:flex; align-items:center; gap:1rem; margin-bottom:0.5rem; flex-wrap:wrap; }
-  .timeline-company { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.15em; color:var(--accent); text-transform:uppercase; }
-  .timeline-period { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--muted); }
-  .timeline-role { font-size:1.05rem; font-weight:700; margin-bottom:0.8rem; }
-  .timeline-bullets { list-style:none; }
-  .timeline-bullets li { font-size:0.88rem; color:#8a9199; margin-bottom:0.5rem; padding-left:1.2rem; position:relative; line-height:1.65; }
-  .timeline-bullets li::before { content:'—'; position:absolute; left:0; color:var(--accent); opacity:0.6; }
-
-  #education { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-  .edu-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:2rem; max-width:600px; display:flex; gap:1.5rem; align-items:flex-start; }
-  .edu-icon { font-size:2rem; flex-shrink:0; width:56px; height:56px; background:var(--tag-bg); border:1px solid var(--tag-border); border-radius:10px; display:flex; align-items:center; justify-content:center; }
-  .edu-degree { font-size:1.1rem; font-weight:700; margin-bottom:0.25rem; }
-  .edu-school { font-size:0.88rem; color:var(--muted); margin-bottom:0.5rem; }
-  .edu-date { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); letter-spacing:0.1em; }
-
-  #contact { background:var(--bg); }
-  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
-  .contact-intro p { font-size:1rem; color:#8a9199; line-height:1.8; }
-  .contact-links { display:flex; flex-direction:column; gap:0.75rem; }
-  .contact-item { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; background:var(--surface); border:1px solid var(--border); border-radius:8px; text-decoration:none; transition:border-color 0.2s,transform 0.15s; }
-  .contact-item:hover { border-color:var(--accent); transform:translateX(4px); }
-  .contact-item-icon { width:36px; height:36px; background:var(--tag-bg); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
-  .contact-item-text { flex:1; }
-  .contact-item-label { font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; display:block; }
-  .contact-item-val { font-size:0.9rem; color:var(--text); }
-  .contact-item-arrow { color:var(--accent); font-size:0.9rem; opacity:0; transition:opacity 0.2s; }
-  .contact-item:hover .contact-item-arrow { opacity:1; }
-
-  footer { border-top:1px solid var(--border); padding:2rem 3rem; display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; flex-wrap:wrap; gap:1rem; }
-  footer p { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--muted); letter-spacing:0.08em; }
-  footer p span { color:var(--accent); }
-
-  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
-  .hero-content > * { opacity:0; animation:fadeUp 0.6s ease forwards; }
-  .hero-content > *:nth-child(1) { animation-delay:0.1s; }
-  .hero-content > *:nth-child(2) { animation-delay:0.2s; }
-  .hero-content > *:nth-child(3) { animation-delay:0.3s; }
-  .hero-content > *:nth-child(4) { animation-delay:0.4s; }
-  .hero-content > *:nth-child(5) { animation-delay:0.5s; }
-  .hero-right { opacity:0; animation:fadeUp 0.7s 0.3s ease forwards; }
-
-  @media (max-width:768px) {
-    nav { padding:1rem 1.5rem; }
-    .nav-links { gap:1rem; }
-    .nav-links a { font-size:0.68rem; }
-    #hero { grid-template-columns:1fr; padding:7rem 1.5rem 3rem; gap:2.5rem; }
-    .hero-right { align-items:center; }
-    .hero-photo-wrap { width:200px; height:250px; }
-    .hero-stats { width:200px; }
-    .about-grid,.contact-grid { grid-template-columns:1fr; gap:2rem; }
-    .section-inner { padding:3.5rem 1.5rem; }
-  }
+:root{--bg:#f5f7fb;--surface:#fff;--text:#111827;--muted:#556072;--line:#e2e6ef;--acc:#0b5fff;--acc2:#00897b;--chip:#eaf0ff;--hdr:rgba(245,247,251,.88);--shadow:0 10px 30px rgba(17,24,39,.07);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--surface:#121826;--text:#e8edf6;--muted:#9aa6bb;--line:#222b3d;--acc:#5b9bff;--acc2:#2dd4bf;--chip:#18233b;--hdr:rgba(11,15,23,.88);--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f17;--surface:#121826;--text:#e8edf6;--muted:#9aa6bb;--line:#222b3d;--acc:#5b9bff;--acc2:#2dd4bf;--chip:#18233b;--hdr:rgba(11,15,23,.88);--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:30}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#fff;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hdr);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--text)}.logo span{color:var(--acc)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--muted);font-size:.92rem;font-weight:500}
+nav a:hover,nav a.on{color:var(--text);background:var(--chip);text-decoration:none}
+.ctl{display:flex;gap:8px}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.05rem}
+.menu{display:none}
+section{padding:84px 0 24px}
+.eyebrow{font:500 .8rem "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--acc2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:28px}
+.hero{padding-top:72px;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.3rem,6vw,3.9rem);letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:var(--muted);max-width:56ch;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.btn:hover{text-decoration:none;border-color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel .top{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel .top i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.panel dl{margin:0;padding:18px 20px;font:400 .9rem/1.9 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.panel dl{display:grid;grid-template-columns:auto 1fr;column-gap:16px}.panel dt{color:var(--acc2)}.panel dd{margin:0}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.card h3{font-size:1.1rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--chip);color:var(--text);border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:500}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}.about p{margin:0 0 14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat b{display:block;font:700 1.7rem "Space Grotesk",sans-serif;color:var(--acc)}.stat span{font-size:.86rem;color:var(--muted)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.job{position:relative;margin-bottom:26px}.job::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--chip)}
+.job h3{font-size:1.15rem}.job .meta{color:var(--muted);font-size:.92rem;margin:2px 0 8px}
+ul.pts{margin:0;padding-left:18px;color:var(--muted)}ul.pts li{margin-bottom:5px}
+.proj{display:flex;flex-direction:column;gap:12px}
+.proj .tag{font:500 .76rem "JetBrains Mono",monospace;color:var(--acc2)}
+.proj .stats{margin:4px 0}
+.proj .btn{margin-top:auto;align-self:flex-start;padding:8px 16px;font-size:.92rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.contact a.card{display:block;color:var(--text);padding:18px 20px}.contact a.card:hover{text-decoration:none;border-color:var(--acc)}
+.contact small{display:block;color:var(--muted);font:500 .75rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.contact span{font-weight:600;word-break:break-word}
+footer{padding:44px 0 56px;color:var(--muted);font-size:.9rem;text-align:center}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+@media (max-width:860px){.hero,.about{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.menu{display:inline-block}
+nav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);display:none}
+nav.open{display:block}nav ul{flex-direction:column;padding:10px 20px}}
+@media (max-width:560px){.g3,.g2{grid-template-columns:1fr}section{padding-top:68px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-
-<nav>
-  <a class="nav-logo" href="#hero">MRD.ai</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-content">
-    <div class="hero-label">Available for opportunities</div>
-    <h1 class="hero-name">Mohamed<br>Refaat <span>El-Deeb</span></h1>
-    <p class="hero-role">AI Engineer &nbsp;·&nbsp; Computer Vision &nbsp;·&nbsp; Medical AI</p>
-    <p class="hero-desc">Building intelligent systems that see, understand, and act — from real-time pose estimation to medical image diagnosis. Specialized in deep learning pipelines and computer vision for real-world deployment.</p>
-    <div class="hero-btns">
-      <a class="btn-primary" href="#projects">View Projects</a>
-      <a class="btn-outline" href="#contact">Get in Touch</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="hero-photo-wrap">
-      <img src="Gemini_Generated_Image_83mx4m83mx4m83mx.png" alt="Mohamed Refaat El-Deeb"/>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-card"><div class="stat-num">2+</div><div class="stat-label">Years Exp</div></div>
-      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Key Projects</div></div>
-      <div class="stat-card"><div class="stat-num">YOLO</div><div class="stat-label">v8 / v11</div></div>
-      <div class="stat-card"><div class="stat-num">B.Sc.</div><div class="stat-label">Medical AI</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="section-inner">
-    <div class="section-tag">// 01 About</div>
-    <h2 class="section-title">Who I Am</h2>
-    <div class="section-line"></div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm an <strong>AI Engineer and Computer Vision specialist</strong> based in Giza, Egypt, with a B.Sc. in Medical Informatics from Helwan University. My work sits at the intersection of deep learning, computer vision, and real-world deployment — particularly in healthcare settings.</p>
-        <p>Over the past two years, I've designed and deployed end-to-end machine learning pipelines across medical imaging, pose estimation, and object detection. My technical stack spans <strong>PyTorch, YOLO architectures (v8 & v11), MediaPipe, and ResNet-based transfer learning</strong>.</p>
-        <p>What drives me is building AI that is not just accurate in research, but <strong>reliable and explainable in practice</strong> — whether that's a Grad-CAM heatmap helping a radiologist trust a diagnosis, or a real-time feedback engine guiding a patient through rehabilitation.</p>
-        <p>Currently deepening my expertise through intensive training in computer vision and deep learning, while building projects that bridge academic AI with clinical and industrial utility.</p>
-      </div>
-      <div>
-        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Giza, Egypt</span></div>
-        <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:mohamed.refaat.ai@gmail.com">mohamed.refaat.ai@gmail.com</a></span></div>
-        <div class="info-row"><span class="info-key">Phone</span><span class="info-val"><a href="tel:+201095160537">+20 109 516 0537</a></span></div>
-        <div class="info-row"><span class="info-key">GitHub</span><span class="info-val"><a href="https://github.com/MohamedRefaatAI" target="_blank">MohamedRefaatAI</a></span></div>
-        <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/mohamed-refaat-1a63a519a" target="_blank">Mohamed Refaat</a></span></div>
-        <div class="info-row"><span class="info-key">Languages</span><span class="info-val">Arabic (Native) · English (C1)</span></div>
-        <div class="info-row"><span class="info-key">Focus</span><span class="info-val">Computer Vision · Medical AI · MLOps</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-tag">// 02 Skills</div>
-    <h2 class="section-title">Technical Toolkit</h2>
-    <div class="section-line"></div>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-group-title">Core Language</div>
-        <div class="skill-tags"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">Scripting</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Deep Learning</div>
-        <div class="skill-tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Hugging Face</span><span class="tag">CNN</span><span class="tag">RNN / LSTM</span><span class="tag">Transfer Learning</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Computer Vision</div>
-        <div class="skill-tags"><span class="tag">YOLOv8</span><span class="tag">YOLOv11-seg</span><span class="tag">MediaPipe</span><span class="tag">OpenCV</span><span class="tag">Grad-CAM</span><span class="tag">Faster R-CNN</span><span class="tag">U-Net</span><span class="tag">Albumentations</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Data Science</div>
-        <div class="skill-tags"><span class="tag blue">Pandas</span><span class="tag blue">NumPy</span><span class="tag blue">Scikit-learn</span><span class="tag blue">Matplotlib</span><span class="tag blue">Seaborn</span><span class="tag blue">EDA</span><span class="tag blue">Feature Engineering</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Tools & Deployment</div>
-        <div class="skill-tags"><span class="tag grey">Git / GitHub</span><span class="tag grey">Linux</span><span class="tag grey">VS Code</span><span class="tag grey">Streamlit</span><span class="tag grey">ML Pipelines</span><span class="tag grey">Model Deployment</span></div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Domain Expertise</div>
-        <div class="skill-tags"><span class="tag">Object Detection</span><span class="tag">Image Segmentation</span><span class="tag">Pose Estimation</span><span class="tag">Medical AI</span><span class="tag">MOT</span><span class="tag">NLP</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="section-inner">
-    <div class="section-tag">// 03 Projects</div>
-    <h2 class="section-title">Key Projects</h2>
-    <div class="section-line"></div>
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">🦾</div>
-          <span class="project-date">Apr 2026</span>
-        </div>
-        <div class="project-name"><span class="project-highlight">FormaFix</span> — AI Rehabilitation Assistant</div>
-        <p class="project-desc">Real-time exercise monitoring using MediaPipe for multi-joint keypoint tracking. Analyzes posture correctness frame-by-frame and delivers automated corrective feedback — supporting remote rehabilitation without a physical therapist.</p>
-        <div class="project-stack"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span></div>
-        <a class="project-link" href="https://github.com/MohamedRefaatAI/Forma_Fix" target="_blank">View on GitHub</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">🫁</div>
-          <span class="project-date">Mar 2026</span>
-        </div>
-        <div class="project-name"><span class="project-highlight">Chest X-ray</span> AI Diagnosis System</div>
-        <p class="project-desc">End-to-end pipeline classifying chest X-rays into Normal, Pneumonia, and COVID-19 using ResNet50 transfer learning. Grad-CAM integration for clinically interpretable heatmaps. Deployed as a Streamlit web app for real-time upload and visualization.</p>
-        <div class="project-stack"><span class="tag">PyTorch</span><span class="tag">ResNet50</span><span class="tag">Grad-CAM</span><span class="tag">Transfer Learning</span><span class="tag">Streamlit</span></div>
-        <a class="project-link" href="https://github.com/MohamedRefaatAI/Chest-X-ray-AI" target="_blank">View on GitHub</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">🎯</div>
-          <span class="project-date">Feb 2026</span>
-        </div>
-        <div class="project-name"><span class="project-highlight">YOLO</span> Image Segmentation System</div>
-        <p class="project-desc">Advanced segmentation pipeline using YOLOv8 and YOLOv11-seg for pixel-level scene understanding. Includes automated object removal, background replacement, and optimized post-processing for real-world deployment.</p>
-        <div class="project-stack"><span class="tag">YOLOv8</span><span class="tag">YOLOv11-seg</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
-        <a class="project-link" href="https://github.com/MohamedRefaatAI" target="_blank">View on GitHub</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">🤟</div>
-          <span class="project-date">Jan 2026</span>
-        </div>
-        <div class="project-name"><span class="project-highlight">ASL</span> Sign Language Classifier</div>
-        <p class="project-desc">CNN trained to classify all 29 ASL alphabet gestures with high accuracy. Full preprocessing pipeline with augmentation (rotation, flipping, normalization). Benchmarked with precision, recall, and F1 metrics across architectures.</p>
-        <div class="project-stack"><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">Data Augmentation</span><span class="tag">Deep Learning</span></div>
-        <a class="project-link" href="https://github.com/MohamedRefaatAI" target="_blank">View on GitHub</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="section-inner">
-    <div class="section-tag">// 04 Experience</div>
-    <h2 class="section-title">Work &amp; Training</h2>
-    <div class="section-line"></div>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-company">Epsilon AI</span>
-          <span class="timeline-period">Feb 2026 – May 2026</span>
-        </div>
-        <div class="timeline-role">Deep Learning Intern</div>
-        <ul class="timeline-bullets">
-          <li>Implemented ANN, CNN, and RNN/LSTM/GRU models using TensorFlow and PyTorch on real-world datasets.</li>
-          <li>Handled overfitting/underfitting via regularization (L1, L2, Dropout) and hyperparameter tuning.</li>
-          <li>Applied models to image classification (Computer Vision) and sequence modeling (Time Series / NLP).</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-company">NTI</span>
-          <span class="timeline-period">Jan 2026 – Apr 2026</span>
-        </div>
-        <div class="timeline-role">Computer Vision Trainee — National Telecommunication Institute</div>
-        <ul class="timeline-bullets">
-          <li>Developed object detection models (YOLO, Faster R-CNN) and semantic segmentation (U-Net, Mask R-CNN).</li>
-          <li>Applied Multi-Object Tracking to live video streams, managing occlusions and ID switches.</li>
-          <li>Leveraged transfer learning and fine-tuning on large-scale datasets to boost accuracy and inference speed.</li>
-          <li>Explored edge-device deployment strategies using lightweight CV architectures.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-company">Epsilon AI</span>
-          <span class="timeline-period">Nov 2025 – Jun 2026</span>
-        </div>
-        <div class="timeline-role">Data Science &amp; Machine Learning Intern</div>
-        <ul class="timeline-bullets">
-          <li>Performed data preprocessing, cleaning, and EDA using Pandas, NumPy, Matplotlib, and Seaborn.</li>
-          <li>Built and evaluated ML models: Linear/Logistic Regression, Decision Trees, Random Forest, KNN.</li>
-          <li>Applied feature engineering, feature selection, and handling of missing data and outliers.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-company">Orboscope</span>
-          <span class="timeline-period">Jan 2023 – Feb 2024</span>
-        </div>
-        <div class="timeline-role">AI Engineer — Cairo, Egypt</div>
-        <ul class="timeline-bullets">
-          <li>Designed and deployed scalable ML pipelines automating preprocessing, model training, and evaluation.</li>
-          <li>Developed and optimized Computer Vision (object detection, segmentation) and NLP models with PyTorch and TensorFlow.</li>
-          <li>Applied mathematical optimization techniques (loss tuning, regularization, hyperparameter search) to enhance model performance.</li>
-          <li>Conducted extensive EDA using Pandas and NumPy to ensure high-quality training datasets.</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="section-inner">
-    <div class="section-tag">// 05 Education</div>
-    <h2 class="section-title">Academic Background</h2>
-    <div class="section-line"></div>
-    <div class="edu-card">
-      <div class="edu-icon">🎓</div>
-      <div>
-        <div class="edu-degree">B.Sc. in Medical Informatics</div>
-        <div class="edu-school">Faculty of Computer Science &amp; Artificial Intelligence — Helwan University, Egypt</div>
-        <div class="edu-date">Graduated May 2023</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-tag">// 06 Contact</div>
-    <h2 class="section-title">Get In Touch</h2>
-    <div class="section-line"></div>
-    <div class="contact-grid">
-      <div class="contact-intro">
-        <p>I'm open to AI Engineer, Computer Vision Engineer, and ML Engineer roles at the junior-to-mid level — in Egypt and remotely. If you're working on medical imaging, real-time vision systems, or intelligent automation, I'd love to connect.</p>
-      </div>
-      <div class="contact-links">
-        <a class="contact-item" href="mailto:mohamed.refaat.ai@gmail.com">
-          <div class="contact-item-icon">✉️</div>
-          <div class="contact-item-text"><span class="contact-item-label">Email</span><span class="contact-item-val">mohamed.refaat.ai@gmail.com</span></div>
-          <span class="contact-item-arrow">→</span>
-        </a>
-        <a class="contact-item" href="https://wa.me/201095160537" target="_blank">
-          <div class="contact-item-icon">📱</div>
-          <div class="contact-item-text"><span class="contact-item-label">WhatsApp / Phone</span><span class="contact-item-val">+20 109 516 0537</span></div>
-          <span class="contact-item-arrow">→</span>
-        </a>
-        <a class="contact-item" href="https://www.linkedin.com/in/mohamed-refaat-1a63a519a" target="_blank">
-          <div class="contact-item-icon">💼</div>
-          <div class="contact-item-text"><span class="contact-item-label">LinkedIn</span><span class="contact-item-val">Mohamed Refaat El-Deeb</span></div>
-          <span class="contact-item-arrow">→</span>
-        </a>
-        <a class="contact-item" href="https://github.com/MohamedRefaatAI" target="_blank">
-          <div class="contact-item-icon">🐙</div>
-          <div class="contact-item-text"><span class="contact-item-label">GitHub</span><span class="contact-item-val">MohamedRefaatAI</span></div>
-          <span class="contact-item-arrow">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div style="border-top:1px solid var(--border);">
-  <footer>
-    <p>© 2026 <span>Mohamed Refaat El-Deeb</span> — AI Engineer</p>
-    <p>Cairo, Egypt · <span>Open to Remote Opportunities</span></p>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#home">mohamed<span>.refaat</span></a>
+<nav id="nav" aria-label="Primary"><ul>
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+<div class="ctl"><button class="ib" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button><button class="ib menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button></div>
 </div>
+</header>
+<main id="main">
+<section id="home" class="wrap hero">
+<div>
+<p class="eyebrow">AI &amp; Machine Learning Engineer</p>
+<h1>Hi, I’m Mohamed Refaat. I build <em>computer vision</em> and AI systems.</h1>
+<p class="lead">AI &amp; Computer Vision Engineer with 2 years of combined hands-on experience (1+ year full-time plus applied AI internships), working with PyTorch, TensorFlow, YOLO, MediaPipe and OpenCV, and with LLM evaluation workflows. Based in the UAE.</p>
+<div class="cta">
+<a class="btn p" href="#projects">View projects</a>
+<a class="btn" href="#contact">Contact me</a>
+<a class="btn" href="https://github.com/MohamedRefaatAI" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/mohamed-refaat-1a63a519a/" rel="noopener">LinkedIn</a>
+</div>
+</div>
+<aside class="panel rv" aria-label="Profile summary">
+<div class="top" aria-hidden="true"><i></i><i></i><i></i></div>
+<dl>
+<dt>role</dt><dd>AI / ML / Computer Vision Engineer</dd>
+<dt>focus</dt><dd>Detection, segmentation, pose, medical imaging</dd>
+<dt>stack</dt><dd>Python · PyTorch · TensorFlow · YOLO · MediaPipe · OpenCV</dd>
+<dt>also</dt><dd>LLM evaluation · prompt engineering</dd>
+<dt>based</dt><dd>UAE</dd>
+<dt>status</dt><dd>Available immediately</dd>
+</dl>
+</aside>
+</section>
 
+<section id="about" class="wrap">
+<p class="eyebrow">About me</p><h2>Background &amp; interests</h2>
+<div class="about rv">
+<div>
+<p>I hold a B.Sc. in Medical Informatics from the Faculty of Computer Science and Artificial Intelligence at Helwan University, and I work across the full model lifecycle: data preprocessing, training, evaluation and packaging models into usable applications.</p>
+<p>My strongest area is computer vision: object detection, image segmentation, pose estimation, multi-object tracking and medical imaging. I also work on LLM evaluation and prompt engineering, and I enjoy building AI-powered applications that put models in front of real users.</p>
+<p>I am looking for junior AI, Machine Learning and Computer Vision Engineer roles in the UAE, in areas such as healthcare, smart-city and enterprise AI.</p>
+</div>
+<div class="stats card">
+<div class="stat"><b>2 yrs</b><span>combined hands-on experience</span></div>
+<div class="stat"><b>1+ yr</b><span>full-time AI Engineer</span></div>
+<div class="stat"><b>4</b><span>applied AI internships</span></div>
+<div class="stat"><b>C1</b><span>English (Arabic native)</span></div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="wrap">
+<p class="eyebrow">Technical skills</p><h2>What I work with</h2>
+<div class="grid g3">
+<div class="card rv"><h3>Programming &amp; ML</h3><ul class="chips"><li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Hugging Face Transformers</li></ul></div>
+<div class="card rv"><h3>Computer Vision</h3><ul class="chips"><li>YOLOv8 / YOLOv11-seg</li><li>MediaPipe Pose</li><li>OpenCV</li><li>Faster R-CNN</li><li>Mask R-CNN</li><li>U-Net</li><li>Albumentations</li><li>Multi-Object Tracking</li><li>Grad-CAM</li></ul></div>
+<div class="card rv"><h3>LLM &amp; NLP</h3><ul class="chips"><li>LLM Evaluation</li><li>Prompt Engineering</li><li>LLM API integration (Gemini, Claude, Ollama)</li><li>NLP</li><li>Transformers</li></ul></div>
+<div class="card rv"><h3>Data Science</h3><ul class="chips"><li>Pandas</li><li>NumPy</li><li>EDA</li><li>Feature Engineering</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>XGBoost</li><li>LightGBM</li></ul></div>
+<div class="card rv"><h3>Tools &amp; Deployment</h3><ul class="chips"><li>Git &amp; GitHub</li><li>Streamlit</li><li>FastAPI</li><li>Flet</li><li>ML Pipelines</li></ul></div>
+<div class="card rv"><h3>Working knowledge</h3><ul class="chips"><li>SQL</li><li>Docker</li><li>Linux</li></ul></div>
+</div>
+</section>
+
+<section id="experience" class="wrap">
+<p class="eyebrow">Work experience</p><h2>Where I’ve worked</h2>
+<div class="tl">
+<div class="job rv"><h3>Computer Vision / AI Engineer Intern · Beyond Apps Group</h3><p class="meta">Apr 2026 – Jul 2026</p>
+<ul class="pts"><li>Contributed to Prompt Tuner (team project): developed an LLM evaluation workflow that compares LLM-generated outputs against reference outputs, evaluates the results and returns structured JSON verdicts.</li><li>Supported prompt engineering and prompt evaluation/optimization workflows.</li><li>Fine-tuned deep learning models for object detection and segmentation.</li><li>Automated ML workflow pipelines for data processing and model deployment.</li></ul></div>
+<div class="job rv"><h3>AI Engineer · Orboscope, Cairo, Egypt</h3><p class="meta">Jan 2023 – Feb 2024</p>
+<ul class="pts"><li>Built ML pipelines that automated data preprocessing, model training and evaluation.</li><li>Developed and optimized computer vision (object detection, segmentation) and NLP models using PyTorch and TensorFlow.</li><li>Improved model performance through loss tuning, regularization and hyperparameter search.</li><li>Performed data preprocessing and exploratory data analysis with Pandas and NumPy to prepare training datasets.</li></ul></div>
+</div>
+</section>
+
+<section id="projects" class="wrap">
+<p class="eyebrow">Featured projects</p><h2>Selected work</h2>
+<div class="grid g3">
+<article class="card proj rv"><span class="tag">Computer Vision · LLM integration</span><h3>FormaFix – AI-Powered Physiotherapy &amp; Rehabilitation System</h3>
+<div class="stats"><div class="stat"><b>8</b><span>exercises</span></div><div class="stat"><b>0–100</b><span>form score</span></div></div>
+<ul class="pts"><li>Real-time MediaPipe pose estimation with joint-angle calculations and a state-machine repetition counter.</li><li>Form scoring against reference angles, coaching cues and audio feedback.</li><li>LLM providers (Gemini, Claude, Ollama) for intake, personalised plans and session summaries, with an offline fallback.</li><li>FastAPI backend, Flet interface, SQLite storage.</li></ul>
+<a class="btn" href="https://github.com/MohamedRefaatAI/Forma_Fix" rel="noopener">View on GitHub</a></article>
+<article class="card proj rv"><span class="tag">Medical imaging · Explainable AI</span><h3>Chest X-ray AI – Medical Image Classification with ResNet50 &amp; Grad-CAM</h3>
+<div class="stats"><div class="stat"><b>3</b><span>classes</span></div><div class="stat"><b>Grad-CAM</b><span>explainability</span></div></div>
+<ul class="pts"><li>Classifies chest X-rays into Normal, Pneumonia and COVID-19 using ResNet50 transfer learning.</li><li>Resizing, normalization and augmentation (flip, rotation, brightness/contrast jitter).</li><li>Grad-CAM heatmaps and a Streamlit app for upload, classification and visualization.</li></ul>
+<a class="btn" href="https://github.com/MohamedRefaatAI/Chest-X-ray-AI" rel="noopener">View on GitHub</a></article>
+<article class="card proj rv"><span class="tag">Machine learning · Model evaluation</span><h3>Telco Churn Intelligence – ML Model Comparison &amp; Evaluation</h3>
+<div class="stats"><div class="stat"><b>77.5%</b><span>best recall (SVM)</span></div><div class="stat"><b>75.4%</b><span>XGBoost recall</span></div></div>
+<ul class="pts"><li>Benchmarked Logistic Regression, Random Forest, XGBoost, SVM and LightGBM, prioritizing recall.</li><li>Handled class imbalance (~2.8:1) and prevented data leakage by fitting the scaler on training data only.</li><li>Streamlit dashboard with EDA, confusion matrices and a live churn-risk predictor.</li></ul>
+<a class="btn" href="https://github.com/MohamedRefaatAI/Telco-Churn-Intelligence" rel="noopener">View on GitHub</a></article>
+</div>
+<h3 style="margin:34px 0 14px;font-size:1.1rem">More projects</h3>
+<div class="grid g2">
+<div class="card rv"><h3>HR Automation Dashboard</h3><p style="margin:0 0 10px;color:var(--muted)">Streamlit/Plotly automation demo using mock data and an n8n webhook for leave requests.</p><a href="https://github.com/MohamedRefaatAI/HR-Automation-Dashboard" rel="noopener">View on GitHub →</a></div>
+<div class="card rv"><h3>New York Real Estate EDA</h3><p style="margin:0 0 10px;color:var(--muted)">Streamlit/Plotly analysis of 8,273 listings with a documented 10-step data-cleaning process.</p><a href="https://github.com/MohamedRefaatAI/NY-Real-State-Dashboard" rel="noopener">View on GitHub →</a></div>
+</div>
+</section>
+
+<section id="education" class="wrap">
+<p class="eyebrow">Education &amp; training</p><h2>Learning path</h2>
+<div class="grid g2">
+<div class="card rv"><h3>B.Sc. in Medical Informatics</h3><p style="margin:0;color:var(--muted)">Faculty of Computer Science and Artificial Intelligence, Helwan University, Egypt · Graduated May 2023</p></div>
+<div class="card rv"><h3>Computer Vision Trainee · NTI</h3><p style="margin:0;color:var(--muted)">National Telecommunication Institute · Jan – Apr 2026. Object detection (YOLO, Faster R-CNN), segmentation (U-Net, Mask R-CNN) and multi-object tracking.</p></div>
+<div class="card rv"><h3>Data Science &amp; ML Intern · Epsilon</h3><p style="margin:0;color:var(--muted)">Nov 2025 – Jun 2026. EDA, feature engineering and classical ML models with Pandas, NumPy and Scikit-learn.</p></div>
+<div class="card rv"><h3>Deep Learning Intern · Epsilon</h3><p style="margin:0;color:var(--muted)">Feb – May 2026. ANN, CNN, RNN, LSTM and GRU models in TensorFlow and PyTorch; regularization and tuning.</p></div>
+</div>
+</section>
+
+<section id="contact" class="wrap">
+<p class="eyebrow">Contact</p><h2>Let’s talk</h2>
+<div class="contact">
+<a class="card" href="mailto:mohamed.refaat.ai@gmail.com"><small>Email</small><span>mohamed.refaat.ai@gmail.com</span></a>
+<a class="card" href="tel:+971522058754"><small>Phone (UAE)</small><span>+971 52 205 8754</span></a>
+<a class="card" href="https://wa.me/201095160537" rel="noopener"><small>WhatsApp</small><span>+20 109 516 0537</span></a>
+<a class="card" href="https://www.linkedin.com/in/mohamed-refaat-1a63a519a/" rel="noopener"><small>LinkedIn</small><span>mohamed-refaat</span></a>
+<a class="card" href="https://github.com/MohamedRefaatAI" rel="noopener"><small>GitHub</small><span>MohamedRefaatAI</span></a>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© Mohamed Refaat El-Deeb · AI &amp; Machine Learning Engineer · UAE</div></footer>
 <script>
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll('.project-card,.timeline-item,.skill-group,.edu-card,.contact-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(18px)';
-    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
-    observer.observe(el);
-  });
-
-  const sections = document.querySelectorAll('section[id]');
-  const links = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let cur = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
-    links.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : ''; });
-  });
+(function(){
+var d=document,r=d.documentElement;r.classList.add("js");
+var th=d.getElementById("theme");
+try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")r.setAttribute("data-theme",s)}catch(e){}
+th.addEventListener("click",function(){
+var cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var n=cur==="dark"?"light":"dark";r.setAttribute("data-theme",n);
+try{localStorage.setItem("theme",n)}catch(e){}});
+var m=d.getElementById("menu"),nav=d.getElementById("nav");
+m.addEventListener("click",function(){var o=nav.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");m.setAttribute("aria-expanded","false")}});
+var els=d.querySelectorAll(".rv");
+if(!("IntersectionObserver" in window)){els.forEach(function(x){x.classList.add("in")})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(x){io.observe(x)})}
+var links=[].slice.call(nav.querySelectorAll("a"));
+if("IntersectionObserver" in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
+d.querySelectorAll("main section").forEach(function(x){so.observe(x)})}
+})();
 </script>
 </body>
 </html>
